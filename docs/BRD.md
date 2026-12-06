@@ -1,53 +1,141 @@
-# Business Requirements Document (BRD)
+# Business Requirements Document
+## Loan Intake Platform
 
-## 1. Business Objective
+### 1. Business Objective
+Build a digital Personal Loan Intake Platform to reduce manual data entry, improve data quality, automate processing activities and enable efficient loan reviews.
 
-Build a simulated Loan Intake Platform that allows customers to submit loan applications and enables loan officers to review and process them.
-
-## 2. Business Problem
-
-Loan intake processes involve collecting customer information, validating applications, evaluating eligibility, and handling exceptions. This project demonstrates how a modern enterprise application can coordinate these activities.
-
-## 3. Actors
-
+### 2. Business Users
 - Customer
 - Loan Officer
 - Loan Manager
-- System Administrator
 
-## 4. Scope
+### 3. Loan Product
+- Product: Personal Loan
+- Loan amount: $1,000–$50,000
+- Tenure: 1–5 years
 
-- Customer loan application submission.
-- Application validation.
-- Application persistence.
-- Simulated eligibility evaluation.
-- Workflow orchestration.
-- Manual review of exceptions.
-- Application status tracking.
-- Loan officer dashboard.
+### 4. Customer Journey
+- Customer starts an application as a guest.
+- Customer can save and resume through a secure email link.
+- Customer creates an account before final submission.
+- Customer can track application status.
+- Customer can withdraw an application before final approval.
 
-## 5. Initial Business Process
+### 5. Application Information
+- Personal information
+- Contact information
+- Residential address
+- Employment details
+- Annual income
+- Existing debt obligations
+- Requested loan amount
+- Loan tenure and purpose
 
-1. Customer enters loan application details.
-2. System validates mandatory information.
-3. Application is saved.
-4. Decision engine evaluates predefined simulated rules.
-5. Workflow routes the application.
-6. Loan officer reviews applications requiring human intervention.
-7. Customer can view application status.
+### 6. Document Requirements
+- Government-issued ID
+- Recent pay slips
+- Bank statements
+- Proof of address
 
-## 6. Non-Functional Requirements
+Supported formats: PDF, JPG and PNG.
 
-- Secure API design.
-- Maintainable and modular architecture.
+Documents can be submitted through the customer portal or received through email and associated with the correct application.
+
+### 7. Processing and Decision Workflow
+
+Applications follow one of two paths:
+
+STP-eligible:
+- Automated validation and eligibility assessment.
+- Loan Officer review.
+- Loan Manager approval.
+
+Non-STP:
+- Automated validation.
+- Exception identification.
+- Loan Officer investigation and review.
+- Loan Manager approval.
+
+No application receives final approval without the required human approvals.
+
+### 8. Eligibility and Pricing
+Eligibility assessment considers:
+- Credit score
+- Annual income
+- Existing debt obligations
+- Employment status
+- Loan amount and tenure
+- KYC verification result
+
+A configurable pricing engine determines indicative interest rates using approved risk and pricing parameters.
+
+Age may be considered for applicable legal eligibility requirements, not discriminatory pricing.
+
+### 9. Application Statuses
+- Draft
+- Submitted
+- Pending Customer Information
+- Under Review
+- Pending Loan Officer Review
+- Pending Loan Manager Approval
+- Approved
+- Declined
+- Withdrawn
+
+### 10. Missing Information
+- Save incomplete applications.
+- Identify missing information and documents.
+- Send email notifications.
+- Allow customers to upload missing documents.
+- Resume processing after information is received.
+
+### 11. External Integrations
+- KYC / Identity Verification
+- Credit Bureau
+- Email Notification
+- Digital Signature
+
+Initial integrations will use simulated services.
+
+### 12. Loan Officer Work Management
+- View assigned applications.
+- Review documents and eligibility assessments.
+- Add investigation notes and recommendations.
+- Prioritize work based on loan amount, waiting time and SLA risk.
+- Support availability-based assignment.
+
+### 13. Loan Manager Work Management
+- View pending approvals.
+- Review officer recommendations and risk assessments.
+- Approve applications.
+- Reject applications with reasons.
+- Return applications for further investigation.
+- Reassign work when an officer is unavailable.
+
+### 14. Security and Privacy
+- Unique Customer ID and Application ID.
+- Authentication and role-based authorization.
+- Protection of personally identifiable information (PII).
+- Secure document storage and access.
+- Audit history for important business actions.
+- Secure customer communication and document association.
+
+### 15. Non-Functional Requirements
+- Maintainable and extensible architecture.
+- Secure APIs.
+- Reliable integrations.
 - Automated testing.
 - Auditability.
 - Containerized deployment.
 - CI/CD automation.
 
-## 7. Out of Scope
+### 16. Future Enhancements
+- Customer retention workflows.
+- Advanced AI document processing.
+- Additional loan products.
+- Real external service integrations.
 
-- Real credit bureau integrations.
-- Real lending or credit approval.
-- Production customer data.
+### 17. Out of Scope
+- Real lending and credit approval.
+- Real customer financial data.
 - Actual financial transactions.
